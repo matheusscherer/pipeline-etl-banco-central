@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pipeline-bcb-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-etl_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-etl_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-cotacoes_bcb}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-etl_user} -d $${POSTGRES_DB:-cotacoes_bcb}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  etl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pipeline-bcb-etl
+    # Nota: psycopg[binary] e sqlalchemy ja constam em requirements.txt, mas
+    # src/pipeline_etl/load.py atualmente persiste em SQLite local (cotacoes.db).
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-etl_user}:${POSTGRES_PASSWORD:-etl_pass}@postgres:5432/${POSTGRES_DB:-cotacoes_bcb}
+    volumes:
+      - .:/app
+
+volumes:
+  postgres_data:

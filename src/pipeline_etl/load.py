@@ -5,10 +5,10 @@ Persiste os dados em SQLite com schema explícito:
 - fato_cotacao_diaria (granularidade diária)
 - agregado_cotacao_semanal (camada analítica)
 """
+import sqlite3
 from datetime import datetime
 
 import pandas as pd
-import sqlite3
 
 
 def carregar_no_banco(

@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 import pandas as pd
 import pytest
 
-from pipeline_etl.transform import transformar_cotacoes, gerar_agregado_semanal
+from pipeline_etl.transform import gerar_agregado_semanal, transformar_cotacoes
 
 
 @pytest.fixture

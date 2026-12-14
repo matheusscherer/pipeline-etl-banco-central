@@ -7,8 +7,8 @@ import sqlite3
 import time
 
 from pipeline_etl.extract import extrair_cotacoes
-from pipeline_etl.transform import transformar_cotacoes, gerar_agregado_semanal
 from pipeline_etl.load import carregar_no_banco
+from pipeline_etl.transform import gerar_agregado_semanal, transformar_cotacoes
 
 
 def rodar_pipeline(dias: int = 30) -> str:

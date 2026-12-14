@@ -5,8 +5,8 @@ Busca a cotação diária do dólar (PTAX) na API pública do Banco Central
 do Brasil. Caso a API esteja indisponível, cai em modo offline com dados
 sintéticos no mesmo formato.
 """
-from datetime import datetime, timedelta
 import random
+from datetime import datetime, timedelta
 
 import pandas as pd
 import requests
@@ -39,7 +39,7 @@ def extrair_cotacoes(dias: int = 30) -> pd.DataFrame:
         print(f"[EXTRACT] {len(df)} registros extraídos da API do Banco Central.")
         return df
 
-    except Exception as e:
+    except (requests.RequestException, KeyError, ValueError) as e:
         print(f"[EXTRACT] API indisponível ({e}). Gerando dados sintéticos (modo offline).")
         return _gerar_dados_offline(dias)
 
