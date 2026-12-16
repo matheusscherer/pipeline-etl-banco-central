@@ -24,7 +24,7 @@ Pipeline completo de **Extract → Transform → Load** em Python que consome a 
 ## Estrutura
 
 ```text
-pipeline-etl-api-publica/
+pipeline-etl-banco-central/
 ├── src/
 │   └── pipeline_etl/
 │       ├── __init__.py
@@ -46,8 +46,8 @@ pipeline-etl-api-publica/
 ## Instalação
 
 ```bash
-git clone https://github.com/matheusscherer/-pipeline-etl-api-publica-.git
-cd -pipeline-etl-api-publica-
+git clone https://github.com/matheusscherer/pipeline-etl-banco-central.git
+cd pipeline-etl-banco-central
 
 python -m venv .venv
 source .venv/bin/activate   # Linux/macOS
